@@ -1,0 +1,42 @@
+spring:
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:change-me}
+      chat:
+        options:
+          model: claude-sonnet-4-6
+          max-tokens: 4096
+          stream: true
+    openai:
+      api-key: ${OPENAI_API_KEY:change-me}
+      embedding:
+        options:
+          model: text-embedding-3-small
+    vectorstore:
+      pinecone:
+        api-key: ${PINECONE_API_KEY:change-me}
+        index-name: rag-chatbot-index
+        namespace: default
+        content-field-name: content
+        distance-type: cosine
+
+firebase:
+  credentials-path: ${FIREBASE_CREDENTIALS_PATH:serviceAccountKey.json}
+  project-id: ${FIREBASE_PROJECT_ID:change-me}
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.ragchatbot: DEBUG
+    org.springframework.ai: INFO

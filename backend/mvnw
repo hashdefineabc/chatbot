@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+MAVEN_WRAPPER_JAR=".mvn/wrapper/maven-wrapper.jar"
+MAVEN_WRAPPER_PROPERTIES=".mvn/wrapper/maven-wrapper.properties"
+
+if [ -r "$MAVEN_WRAPPER_PROPERTIES" ]; then
+  WRAPPER_URL=$(grep -o 'wrapperUrl=.*' "$MAVEN_WRAPPER_PROPERTIES" | cut -d= -f2-)
+  DISTRIBUTION_URL=$(grep -o 'distributionUrl=.*' "$MAVEN_WRAPPER_PROPERTIES" | cut -d= -f2-)
+fi
+
+# Use Maven from PATH if available, otherwise download
+if command -v mvn >/dev/null 2>&1; then
+  exec mvn "$@"
+fi
+
+echo "Maven not found. Please install Maven or add it to your PATH."
+echo "You can install it with: brew install maven"
+echo "Then run: ./mvnw spring-boot:run -Dspring.profiles.active=local"
+exit 1
